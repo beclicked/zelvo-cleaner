@@ -12,16 +12,16 @@
  * Publication d'une version : passer la version dans bca-media-folders.php, puis
  * git tag vX.Y.Z && git push --tags. Le workflow GitHub construit le zip et la release.
  *
- * @package BCA_Media_Cleaner
+ * @package Zelvo_Cleaner
  */
 
 defined( 'ABSPATH' ) || exit;
 
 final class BCAMC_Updater {
 
-	const SLUG       = 'bca-media-cleaner';
-	const HOMEPAGE   = 'https://beclicked.agency';
-	const ASSET_NAME = 'bca-media-cleaner.zip';
+	const SLUG       = 'zelvo-cleaner';
+	const HOMEPAGE   = 'https://getzelvo.com/';
+	const ASSET_NAME = 'zelvo-cleaner.zip';
 	const CACHE_KEY  = 'bcamc_release';
 	const CACHE_TTL  = HOUR_IN_SECONDS;
 	const FAIL_TTL   = 15 * MINUTE_IN_SECONDS;
@@ -151,10 +151,10 @@ final class BCAMC_Updater {
 		$release   = self::release();
 		$changelog = ( $release && '' !== $release['changelog'] )
 			? wpautop( esc_html( $release['changelog'] ) )
-			: '<p>' . esc_html__( 'Improvements and fixes.', 'bca-media-cleaner' ) . '</p>';
+			: '<p>' . esc_html__( 'Improvements and fixes.', 'zelvo-cleaner' ) . '</p>';
 
 		return (object) array(
-			'name'          => 'BCA Media Cleaner',
+			'name'          => 'Zelvo Cleaner',
 			'slug'          => self::SLUG,
 			'version'       => $release ? $release['version'] : BCAMC_VERSION,
 			'author'        => '<a href="https://beclicked.agency">Be Clicked Agency</a>',
@@ -165,7 +165,7 @@ final class BCAMC_Updater {
 			'download_link' => $release ? $release['package'] : '',
 			'icons'         => self::icons(),
 			'sections'      => array(
-				'description' => '<p>' . esc_html__( 'Find the media and files your site no longer uses, and see how much disk space you can recover.', 'bca-media-cleaner' ) . '</p>',
+				'description' => '<p>' . esc_html__( 'Find the media and files your site no longer uses, and see how much disk space you can recover.', 'zelvo-cleaner' ) . '</p>',
 				'changelog'   => $changelog,
 			),
 		);
@@ -188,7 +188,7 @@ final class BCAMC_Updater {
 
 		// Par défaut, WordPress envoie l'adresse du site dans son identification.
 		// On la remplace par une identification neutre : GitHub ne sait pas quel site demande.
-		$args['user-agent'] = 'BCA-Media-Cleaner/' . BCAMC_VERSION;
+		$args['user-agent'] = 'Zelvo-Cleaner/' . BCAMC_VERSION;
 
 		$token = self::token();
 		if ( '' === $token || ! $is_api ) {
@@ -225,7 +225,7 @@ final class BCAMC_Updater {
 			return $desired;
 		}
 
-		return new WP_Error( 'bcamc_update', __( 'The BCA Media Cleaner update could not be prepared.', 'bca-media-cleaner' ) );
+		return new WP_Error( 'bcamc_update', __( 'The Zelvo Cleaner update could not be prepared.', 'zelvo-cleaner' ) );
 	}
 
 	public static function flush( $upgrader, $options ): void {

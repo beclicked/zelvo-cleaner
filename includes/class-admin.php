@@ -4,14 +4,14 @@
  *
  * Phase 1 : analyse et rapport uniquement, aucune action sur les fichiers.
  *
- * @package BCA_Media_Cleaner
+ * @package Zelvo_Cleaner
  */
 
 defined( 'ABSPATH' ) || exit;
 
 final class BCAMC_Admin {
 
-	const SLUG     = 'bca-media-cleaner';
+	const SLUG     = 'zelvo-cleaner';
 	const PER_PAGE = 50;
 
 	private static string $hook = '';
@@ -29,8 +29,8 @@ final class BCAMC_Admin {
 
 	public static function menu(): void {
 		self::$hook = (string) add_media_page(
-			__( 'Media cleanup', 'bca-media-cleaner' ),
-			__( 'Media cleanup', 'bca-media-cleaner' ),
+			__( 'Media cleanup', 'zelvo-cleaner' ),
+			__( 'Media cleanup', 'zelvo-cleaner' ),
 			BCAMC_Settings::capability(),
 			self::SLUG,
 			array( __CLASS__, 'render' )
@@ -39,7 +39,7 @@ final class BCAMC_Admin {
 
 	public static function action_links( array $links ): array {
 		if ( BCAMC_Settings::user_can() ) {
-			array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Open', 'bca-media-cleaner' ) . '</a>' );
+			array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Open', 'zelvo-cleaner' ) . '</a>' );
 		}
 		return $links;
 	}
@@ -59,11 +59,11 @@ final class BCAMC_Admin {
 				'nonce'    => wp_create_nonce( 'bcamc_scan' ),
 				'progress' => BCAMC_Scanner::progress(),
 				'i18n'     => array(
-					'starting'   => __( 'Starting the analysis...', 'bca-media-cleaner' ),
-					'done'       => __( 'Analysis complete. Loading the report...', 'bca-media-cleaner' ),
-					'error'      => __( 'The analysis was interrupted. Click "Resume" to continue where it stopped.', 'bca-media-cleaner' ),
-					'confirmNew' => __( 'Start a new analysis? The current results will be replaced.', 'bca-media-cleaner' ),
-					'leave'      => __( 'The analysis is running. If you leave, you can resume it later.', 'bca-media-cleaner' ),
+					'starting'   => __( 'Starting the analysis...', 'zelvo-cleaner' ),
+					'done'       => __( 'Analysis complete. Loading the report...', 'zelvo-cleaner' ),
+					'error'      => __( 'The analysis was interrupted. Click "Resume" to continue where it stopped.', 'zelvo-cleaner' ),
+					'confirmNew' => __( 'Start a new analysis? The current results will be replaced.', 'zelvo-cleaner' ),
+					'leave'      => __( 'The analysis is running. If you leave, you can resume it later.', 'zelvo-cleaner' ),
 				),
 			)
 		);
@@ -76,7 +76,7 @@ final class BCAMC_Admin {
 	public static function ajax_scan(): void {
 		check_ajax_referer( 'bcamc_scan', 'nonce' );
 		if ( ! BCAMC_Settings::user_can() ) {
-			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'bca-media-cleaner' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'zelvo-cleaner' ) ), 403 );
 		}
 
 		$op = isset( $_POST['op'] ) ? sanitize_key( wp_unslash( $_POST['op'] ) ) : 'step';
@@ -94,7 +94,7 @@ final class BCAMC_Admin {
 
 	public static function render(): void {
 		if ( ! BCAMC_Settings::user_can() ) {
-			wp_die( esc_html__( 'You are not allowed to access this page.', 'bca-media-cleaner' ) );
+			wp_die( esc_html__( 'You are not allowed to access this page.', 'zelvo-cleaner' ) );
 		}
 
 		$summary  = BCAMC_Report::summary();
@@ -107,13 +107,13 @@ final class BCAMC_Admin {
 		<div class="wrap bcamc">
 			<h1 class="bcamc-title">
 				<img src="<?php echo esc_url( BCAMC_URL . 'assets/icon.svg' ); ?>" alt="" width="36" height="36">
-				<?php esc_html_e( 'Media cleanup', 'bca-media-cleaner' ); ?>
+				<?php esc_html_e( 'Media cleanup', 'zelvo-cleaner' ); ?>
 			</h1>
-			<p class="bcamc-lead"><?php esc_html_e( 'Find the media and files your site no longer uses, and see how much disk space you can recover.', 'bca-media-cleaner' ); ?></p>
+			<p class="bcamc-lead"><?php esc_html_e( 'Find the media and files your site no longer uses, and see how much disk space you can recover.', 'zelvo-cleaner' ); ?></p>
 
 			<div class="bcamc-notice-readonly">
-				<strong><?php esc_html_e( 'Read-only analysis.', 'bca-media-cleaner' ); ?></strong>
-				<?php esc_html_e( 'This version only analyzes and reports. No file is moved or deleted.', 'bca-media-cleaner' ); ?>
+				<strong><?php esc_html_e( 'Read-only analysis.', 'zelvo-cleaner' ); ?></strong>
+				<?php esc_html_e( 'This version only analyzes and reports. No file is moved or deleted.', 'zelvo-cleaner' ); ?>
 			</div>
 
 			<?php self::render_scan_box( $summary, $progress ); ?>
@@ -145,26 +145,26 @@ final class BCAMC_Admin {
 						<?php
 						printf(
 							/* translators: 1: date, 2: duration */
-							esc_html__( 'Last analysis: %1$s (duration: %2$s).', 'bca-media-cleaner' ),
+							esc_html__( 'Last analysis: %1$s (duration: %2$s).', 'zelvo-cleaner' ),
 							esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $summary['scan']['finished_at'] ) ),
 							esc_html( human_time_diff( $summary['scan']['started_at'], max( $summary['scan']['started_at'] + 1, $summary['scan']['finished_at'] ) ) )
 						);
 						?>
 					</p>
 				<?php elseif ( $running ) : ?>
-					<p><?php esc_html_e( 'An analysis was started and has not finished yet. You can resume it.', 'bca-media-cleaner' ); ?></p>
+					<p><?php esc_html_e( 'An analysis was started and has not finished yet. You can resume it.', 'zelvo-cleaner' ); ?></p>
 				<?php else : ?>
-					<p><?php esc_html_e( 'The analysis reads your content, settings, style sheets and plugin data, then compares them with your media library and your uploads folder. It can take a few minutes on a large site. You can close the page and resume later.', 'bca-media-cleaner' ); ?></p>
+					<p><?php esc_html_e( 'The analysis reads your content, settings, style sheets and plugin data, then compares them with your media library and your uploads folder. It can take a few minutes on a large site. You can close the page and resume later.', 'zelvo-cleaner' ); ?></p>
 				<?php endif; ?>
 			</div>
 
 			<div class="bcamc-scan-actions">
 				<?php if ( $running ) : ?>
-					<button type="button" class="button button-primary" data-bcamc="resume"><?php esc_html_e( 'Resume the analysis', 'bca-media-cleaner' ); ?></button>
-					<button type="button" class="button" data-bcamc="start" data-confirm="1"><?php esc_html_e( 'Start over', 'bca-media-cleaner' ); ?></button>
+					<button type="button" class="button button-primary" data-bcamc="resume"><?php esc_html_e( 'Resume the analysis', 'zelvo-cleaner' ); ?></button>
+					<button type="button" class="button" data-bcamc="start" data-confirm="1"><?php esc_html_e( 'Start over', 'zelvo-cleaner' ); ?></button>
 				<?php else : ?>
 					<button type="button" class="button button-primary" data-bcamc="start" <?php echo $done ? 'data-confirm="1"' : ''; ?>>
-						<?php $done ? esc_html_e( 'Run a new analysis', 'bca-media-cleaner' ) : esc_html_e( 'Run the analysis', 'bca-media-cleaner' ); ?>
+						<?php $done ? esc_html_e( 'Run a new analysis', 'zelvo-cleaner' ) : esc_html_e( 'Run the analysis', 'zelvo-cleaner' ); ?>
 					</button>
 				<?php endif; ?>
 			</div>
@@ -184,14 +184,14 @@ final class BCAMC_Admin {
 		?>
 		<div class="bcamc-total bcamc-card">
 			<div>
-				<span class="bcamc-total-label"><?php esc_html_e( 'Space you could recover', 'bca-media-cleaner' ); ?></span>
+				<span class="bcamc-total-label"><?php esc_html_e( 'Space you could recover', 'zelvo-cleaner' ); ?></span>
 				<span class="bcamc-total-value"><?php echo esc_html( size_format( $summary['recoverable'], 1 ) ?: '0 B' ); ?></span>
 			</div>
 			<div class="bcamc-total-side">
 				<?php
 				printf(
 					/* translators: 1: size of the uploads folder, 2: percentage */
-					esc_html__( 'out of %1$s in the uploads folder (%2$s%%)', 'bca-media-cleaner' ),
+					esc_html__( 'out of %1$s in the uploads folder (%2$s%%)', 'zelvo-cleaner' ),
 					esc_html( size_format( $summary['uploads_bytes'], 1 ) ?: '0 B' ),
 					esc_html( number_format_i18n( 100 * $summary['recoverable'] / $uploads, 1 ) )
 				);
@@ -200,7 +200,7 @@ final class BCAMC_Admin {
 				<?php
 				printf(
 					/* translators: %s: number of media */
-					esc_html( _n( '%s media in the library', '%s media in the library', $summary['attachments'], 'bca-media-cleaner' ) ),
+					esc_html( _n( '%s media in the library', '%s media in the library', $summary['attachments'], 'zelvo-cleaner' ) ),
 					esc_html( number_format_i18n( $summary['attachments'] ) )
 				);
 				?>
@@ -216,13 +216,13 @@ final class BCAMC_Admin {
 						<?php
 						printf(
 							/* translators: %s: number of items */
-							esc_html( _n( '%s item', '%s items', $data['count'], 'bca-media-cleaner' ) ),
+							esc_html( _n( '%s item', '%s items', $data['count'], 'zelvo-cleaner' ) ),
 							esc_html( number_format_i18n( $data['count'] ) )
 						);
 						?>
 					</span>
 					<span class="bcamc-category-help"><?php echo esc_html( BCAMC_Report::category_help( $category ) ); ?></span>
-					<span class="bcamc-category-link"><?php esc_html_e( 'See the list', 'bca-media-cleaner' ); ?></span>
+					<span class="bcamc-category-link"><?php esc_html_e( 'See the list', 'zelvo-cleaner' ); ?></span>
 				</a>
 			<?php endforeach; ?>
 		</div>
@@ -231,8 +231,8 @@ final class BCAMC_Admin {
 		<?php if ( $top ) : ?>
 			<div class="bcamc-card">
 				<div class="bcamc-card-head">
-					<h2><?php esc_html_e( 'The 20 heaviest items', 'bca-media-cleaner' ); ?></h2>
-					<a class="button" href="<?php echo esc_url( BCAMC_Export::url() ); ?>"><span class="dashicons dashicons-download" aria-hidden="true"></span> <?php esc_html_e( 'Download everything (CSV)', 'bca-media-cleaner' ); ?></a>
+					<h2><?php esc_html_e( 'The 20 heaviest items', 'zelvo-cleaner' ); ?></h2>
+					<a class="button" href="<?php echo esc_url( BCAMC_Export::url() ); ?>"><span class="dashicons dashicons-download" aria-hidden="true"></span> <?php esc_html_e( 'Download everything (CSV)', 'zelvo-cleaner' ); ?></a>
 				</div>
 				<?php self::render_table( $top, true ); ?>
 			</div>
@@ -240,10 +240,10 @@ final class BCAMC_Admin {
 
 		<?php if ( $summary['folders'] ) : ?>
 			<div class="bcamc-card">
-				<h2><?php esc_html_e( 'Where the space goes', 'bca-media-cleaner' ); ?></h2>
-				<p class="description"><?php esc_html_e( 'Size of each folder inside the uploads folder. Folders other than the yearly ones belong to plugins (Elementor, forms, backups...): they are measured but never analyzed.', 'bca-media-cleaner' ); ?></p>
+				<h2><?php esc_html_e( 'Where the space goes', 'zelvo-cleaner' ); ?></h2>
+				<p class="description"><?php esc_html_e( 'Size of each folder inside the uploads folder. Folders other than the yearly ones belong to plugins (Elementor, forms, backups...): they are measured but never analyzed.', 'zelvo-cleaner' ); ?></p>
 				<table class="widefat striped bcamc-folders">
-					<thead><tr><th><?php esc_html_e( 'Folder', 'bca-media-cleaner' ); ?></th><th class="num"><?php esc_html_e( 'Size', 'bca-media-cleaner' ); ?></th><th class="bcamc-bar-col"></th></tr></thead>
+					<thead><tr><th><?php esc_html_e( 'Folder', 'zelvo-cleaner' ); ?></th><th class="num"><?php esc_html_e( 'Size', 'zelvo-cleaner' ); ?></th><th class="bcamc-bar-col"></th></tr></thead>
 					<tbody>
 					<?php foreach ( array_slice( $summary['folders'], 0, 15, true ) as $folder => $bytes ) : ?>
 						<tr>
@@ -266,7 +266,7 @@ final class BCAMC_Admin {
 		$pages = max( 1, (int) ceil( $total / self::PER_PAGE ) );
 		$items = BCAMC_Report::items( $category, self::PER_PAGE, ( $paged - 1 ) * self::PER_PAGE );
 		?>
-		<p><a href="<?php echo esc_url( self::url() ); ?>">&larr; <?php esc_html_e( 'Back to the report', 'bca-media-cleaner' ); ?></a></p>
+		<p><a href="<?php echo esc_url( self::url() ); ?>">&larr; <?php esc_html_e( 'Back to the report', 'zelvo-cleaner' ); ?></a></p>
 
 		<nav class="nav-tab-wrapper bcamc-tabs">
 			<?php foreach ( BCAMC_Report::CATEGORIES as $c ) : ?>
@@ -284,14 +284,14 @@ final class BCAMC_Admin {
 					<?php
 					printf(
 						/* translators: 1: number of items, 2: total size */
-						esc_html( _n( '%1$s item, %2$s in total.', '%1$s items, %2$s in total.', $total, 'bca-media-cleaner' ) ),
+						esc_html( _n( '%1$s item, %2$s in total.', '%1$s items, %2$s in total.', $total, 'zelvo-cleaner' ) ),
 						esc_html( number_format_i18n( $total ) ),
 						esc_html( size_format( $summary['categories'][ $category ]['bytes'], 1 ) ?: '0 B' )
 					);
 					?>
 				</p>
 				<?php if ( $total ) : ?>
-					<a class="button" href="<?php echo esc_url( BCAMC_Export::url( $category ) ); ?>"><span class="dashicons dashicons-download" aria-hidden="true"></span> <?php esc_html_e( 'Download this list (CSV)', 'bca-media-cleaner' ); ?></a>
+					<a class="button" href="<?php echo esc_url( BCAMC_Export::url( $category ) ); ?>"><span class="dashicons dashicons-download" aria-hidden="true"></span> <?php esc_html_e( 'Download this list (CSV)', 'zelvo-cleaner' ); ?></a>
 				<?php endif; ?>
 			</div>
 
@@ -314,7 +314,7 @@ final class BCAMC_Admin {
 					</div></div>
 				<?php endif; ?>
 			<?php else : ?>
-				<p class="bcamc-empty"><?php esc_html_e( 'Nothing to report in this category.', 'bca-media-cleaner' ); ?></p>
+				<p class="bcamc-empty"><?php esc_html_e( 'Nothing to report in this category.', 'zelvo-cleaner' ); ?></p>
 			<?php endif; ?>
 		</div>
 		<?php
@@ -326,13 +326,13 @@ final class BCAMC_Admin {
 		<table class="widefat striped bcamc-table">
 			<thead>
 				<tr>
-					<th class="bcamc-col-thumb"><span class="screen-reader-text"><?php esc_html_e( 'Preview', 'bca-media-cleaner' ); ?></span></th>
-					<th><?php esc_html_e( 'File', 'bca-media-cleaner' ); ?></th>
+					<th class="bcamc-col-thumb"><span class="screen-reader-text"><?php esc_html_e( 'Preview', 'zelvo-cleaner' ); ?></span></th>
+					<th><?php esc_html_e( 'File', 'zelvo-cleaner' ); ?></th>
 					<?php if ( $show_category ) : ?>
-						<th class="bcamc-col-optional"><?php esc_html_e( 'Category', 'bca-media-cleaner' ); ?></th>
+						<th class="bcamc-col-optional"><?php esc_html_e( 'Category', 'zelvo-cleaner' ); ?></th>
 					<?php endif; ?>
-					<th class="num bcamc-col-size"><?php esc_html_e( 'Size on disk', 'bca-media-cleaner' ); ?></th>
-					<th class="bcamc-col-optional"><?php esc_html_e( 'Added', 'bca-media-cleaner' ); ?></th>
+					<th class="num bcamc-col-size"><?php esc_html_e( 'Size on disk', 'zelvo-cleaner' ); ?></th>
+					<th class="bcamc-col-optional"><?php esc_html_e( 'Added', 'zelvo-cleaner' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -359,7 +359,7 @@ final class BCAMC_Admin {
 							<br><span class="description">
 								<?php
 								/* translators: %s: name of the image size */
-								printf( esc_html__( 'Size "%s", no longer generated', 'bca-media-cleaner' ), esc_html( $view['size'] ) );
+								printf( esc_html__( 'Size "%s", no longer generated', 'zelvo-cleaner' ), esc_html( $view['size'] ) );
 								?>
 							</span>
 						<?php endif; ?>
@@ -367,7 +367,7 @@ final class BCAMC_Admin {
 							<br><span class="description">
 								<?php
 								/* translators: %s: number of files */
-								printf( esc_html( _n( '%s file in total (original, sizes and variants)', '%s files in total (original, sizes and variants)', count( $view['files'] ), 'bca-media-cleaner' ) ), esc_html( number_format_i18n( count( $view['files'] ) ) ) );
+								printf( esc_html( _n( '%s file in total (original, sizes and variants)', '%s files in total (original, sizes and variants)', count( $view['files'] ), 'zelvo-cleaner' ) ), esc_html( number_format_i18n( count( $view['files'] ) ) ) );
 								?>
 							</span>
 						<?php endif; ?>
@@ -387,16 +387,16 @@ final class BCAMC_Admin {
 	private static function render_limits(): void {
 		?>
 		<div class="bcamc-card bcamc-limits">
-			<h2><?php esc_html_e( 'What the analysis cannot see', 'bca-media-cleaner' ); ?></h2>
-			<p><?php esc_html_e( 'A file listed here may still be used somewhere the analysis cannot read:', 'bca-media-cleaner' ); ?></p>
+			<h2><?php esc_html_e( 'What the analysis cannot see', 'zelvo-cleaner' ); ?></h2>
+			<p><?php esc_html_e( 'A file listed here may still be used somewhere the analysis cannot read:', 'zelvo-cleaner' ); ?></p>
 			<ul>
-				<li><?php esc_html_e( 'emails already sent, which link to a file on your site;', 'bca-media-cleaner' ); ?></li>
-				<li><?php esc_html_e( 'social media posts and other websites that point to one of your files;', 'bca-media-cleaner' ); ?></li>
-				<li><?php esc_html_e( 'SureCart products, which are stored outside WordPress;', 'bca-media-cleaner' ); ?></li>
-				<li><?php esc_html_e( 'addresses written directly in your theme files;', 'bca-media-cleaner' ); ?></li>
-				<li><?php esc_html_e( 'media stored on an external service or CDN storage.', 'bca-media-cleaner' ); ?></li>
+				<li><?php esc_html_e( 'emails already sent, which link to a file on your site;', 'zelvo-cleaner' ); ?></li>
+				<li><?php esc_html_e( 'social media posts and other websites that point to one of your files;', 'zelvo-cleaner' ); ?></li>
+				<li><?php esc_html_e( 'SureCart products, which are stored outside WordPress;', 'zelvo-cleaner' ); ?></li>
+				<li><?php esc_html_e( 'addresses written directly in your theme files;', 'zelvo-cleaner' ); ?></li>
+				<li><?php esc_html_e( 'media stored on an external service or CDN storage.', 'zelvo-cleaner' ); ?></li>
 			</ul>
-			<p><?php esc_html_e( 'This is why a future version will place files in quarantine for several weeks before any deletion: a forgotten use shows up as a missing image, and the file is restored in one click.', 'bca-media-cleaner' ); ?></p>
+			<p><?php esc_html_e( 'This is why a future version will place files in quarantine for several weeks before any deletion: a forgotten use shows up as a missing image, and the file is restored in one click.', 'zelvo-cleaner' ); ?></p>
 		</div>
 		<?php
 	}
@@ -405,33 +405,33 @@ final class BCAMC_Admin {
 		$settings = BCAMC_Settings::get();
 		?>
 		<details class="bcamc-card bcamc-settings">
-			<summary><?php esc_html_e( 'Settings', 'bca-media-cleaner' ); ?></summary>
+			<summary><?php esc_html_e( 'Settings', 'zelvo-cleaner' ); ?></summary>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'bcamc_settings' ); ?>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><label for="bcamc-min-age"><?php esc_html_e( 'Ignore media added in the last', 'bca-media-cleaner' ); ?></label></th>
+						<th scope="row"><label for="bcamc-min-age"><?php esc_html_e( 'Ignore media added in the last', 'zelvo-cleaner' ); ?></label></th>
 						<td>
-							<input type="number" min="0" max="3650" id="bcamc-min-age" name="<?php echo esc_attr( BCAMC_Settings::OPTION ); ?>[min_age_days]" value="<?php echo esc_attr( (string) $settings['min_age_days'] ); ?>" class="small-text"> <?php esc_html_e( 'days', 'bca-media-cleaner' ); ?>
-							<p class="description"><?php esc_html_e( 'A file uploaded recently may simply not be inserted in a page yet.', 'bca-media-cleaner' ); ?></p>
+							<input type="number" min="0" max="3650" id="bcamc-min-age" name="<?php echo esc_attr( BCAMC_Settings::OPTION ); ?>[min_age_days]" value="<?php echo esc_attr( (string) $settings['min_age_days'] ); ?>" class="small-text"> <?php esc_html_e( 'days', 'zelvo-cleaner' ); ?>
+							<p class="description"><?php esc_html_e( 'A file uploaded recently may simply not be inserted in a page yet.', 'zelvo-cleaner' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Documents', 'bca-media-cleaner' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Documents', 'zelvo-cleaner' ); ?></th>
 						<td>
-							<label><input type="checkbox" name="<?php echo esc_attr( BCAMC_Settings::OPTION ); ?>[include_documents]" value="1" <?php checked( $settings['include_documents'] ); ?>> <?php esc_html_e( 'Also analyze documents (PDF, audio, office files...)', 'bca-media-cleaner' ); ?></label>
-							<p class="description"><?php esc_html_e( 'Off by default: documents are often shared outside the site (emails, social media), where the analysis cannot see them.', 'bca-media-cleaner' ); ?></p>
+							<label><input type="checkbox" name="<?php echo esc_attr( BCAMC_Settings::OPTION ); ?>[include_documents]" value="1" <?php checked( $settings['include_documents'] ); ?>> <?php esc_html_e( 'Also analyze documents (PDF, audio, office files...)', 'zelvo-cleaner' ); ?></label>
+							<p class="description"><?php esc_html_e( 'Off by default: documents are often shared outside the site (emails, social media), where the analysis cannot see them.', 'zelvo-cleaner' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="bcamc-batch"><?php esc_html_e( 'Batch size', 'bca-media-cleaner' ); ?></label></th>
+						<th scope="row"><label for="bcamc-batch"><?php esc_html_e( 'Batch size', 'zelvo-cleaner' ); ?></label></th>
 						<td>
 							<input type="number" min="20" max="2000" id="bcamc-batch" name="<?php echo esc_attr( BCAMC_Settings::OPTION ); ?>[batch_size]" value="<?php echo esc_attr( (string) $settings['batch_size'] ); ?>" class="small-text">
-							<p class="description"><?php esc_html_e( 'Number of items read at a time. Lower it if the analysis stops on a modest server.', 'bca-media-cleaner' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Number of items read at a time. Lower it if the analysis stops on a modest server.', 'zelvo-cleaner' ); ?></p>
 						</td>
 					</tr>
 				</table>
-				<p class="description"><?php esc_html_e( 'Changes apply to the next analysis.', 'bca-media-cleaner' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Changes apply to the next analysis.', 'zelvo-cleaner' ); ?></p>
 				<?php submit_button(); ?>
 			</form>
 		</details>

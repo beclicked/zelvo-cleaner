@@ -2,7 +2,7 @@
 /**
  * Commandes WP-CLI.
  *
- * @package BCA_Media_Cleaner
+ * @package Zelvo_Cleaner
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -28,8 +28,8 @@ final class BCAMC_CLI {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp bca-media-cleaner scan
-	 *     wp bca-media-cleaner scan --batch-size=500 --min-age=60
+	 *     wp zelvo-cleaner scan
+	 *     wp zelvo-cleaner scan --batch-size=500 --min-age=60
 	 *
 	 * @param array $args       Positional arguments.
 	 * @param array $assoc_args Options.
@@ -62,7 +62,7 @@ final class BCAMC_CLI {
 		WP_CLI::success(
 			sprintf(
 				/* translators: 1: duration in seconds, 2: peak memory */
-				__( 'Analysis complete in %1$s s (peak memory: %2$s).', 'bca-media-cleaner' ),
+				__( 'Analysis complete in %1$s s (peak memory: %2$s).', 'zelvo-cleaner' ),
 				number_format_i18n( microtime( true ) - $start, 1 ),
 				size_format( memory_get_peak_usage( true ) )
 			)
@@ -90,7 +90,7 @@ final class BCAMC_CLI {
 	public function report( $args, $assoc_args ) {
 		$summary = BCAMC_Report::summary();
 		if ( 'done' !== $summary['scan']['status'] ) {
-			WP_CLI::error( __( 'No complete analysis yet. Run: wp bca-media-cleaner scan', 'bca-media-cleaner' ) );
+			WP_CLI::error( __( 'No complete analysis yet. Run: wp zelvo-cleaner scan', 'zelvo-cleaner' ) );
 		}
 
 		if ( 'json' === ( $assoc_args['format'] ?? 'table' ) ) {
@@ -113,7 +113,7 @@ final class BCAMC_CLI {
 		WP_CLI::log(
 			sprintf(
 				/* translators: 1: recoverable size, 2: uploads size, 3: number of media */
-				__( 'Recoverable: %1$s out of %2$s in the uploads folder (%3$s media in the library).', 'bca-media-cleaner' ),
+				__( 'Recoverable: %1$s out of %2$s in the uploads folder (%3$s media in the library).', 'zelvo-cleaner' ),
 				size_format( $summary['recoverable'], 1 ) ?: '0 B',
 				size_format( $summary['uploads_bytes'], 1 ) ?: '0 B',
 				number_format_i18n( $summary['attachments'] )
@@ -129,7 +129,7 @@ final class BCAMC_CLI {
 		}
 		if ( $folders ) {
 			WP_CLI::log( '' );
-			WP_CLI::log( __( 'Largest folders in uploads:', 'bca-media-cleaner' ) );
+			WP_CLI::log( __( 'Largest folders in uploads:', 'zelvo-cleaner' ) );
 			WP_CLI\Utils\format_items( 'table', $folders, array( 'folder', 'size' ) );
 		}
 	}
@@ -160,8 +160,8 @@ final class BCAMC_CLI {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp bca-media-cleaner list --category=B
-	 *     wp bca-media-cleaner list --format=csv --limit=0 > unused.csv
+	 *     wp zelvo-cleaner list --category=B
+	 *     wp zelvo-cleaner list --format=csv --limit=0 > unused.csv
 	 *
 	 * @subcommand list
 	 *
@@ -171,7 +171,7 @@ final class BCAMC_CLI {
 	public function list_( $args, $assoc_args ) {
 		$category = strtoupper( (string) ( $assoc_args['category'] ?? '' ) );
 		if ( '' !== $category && ! in_array( $category, BCAMC_Report::CATEGORIES, true ) ) {
-			WP_CLI::error( __( 'Unknown category. Use A, B or C.', 'bca-media-cleaner' ) );
+			WP_CLI::error( __( 'Unknown category. Use A, B or C.', 'zelvo-cleaner' ) );
 		}
 
 		$limit = (int) ( $assoc_args['limit'] ?? 50 );

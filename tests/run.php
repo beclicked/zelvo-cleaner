@@ -1,14 +1,14 @@
 <?php
 /**
- * Tests automatisés de BCA Media Cleaner (phase 1 : détection).
+ * Tests automatisés de Zelvo Cleaner (phase 1 : détection).
  *
  * À lancer sur un WordPress de test, jamais sur un site réel :
- *   wp eval-file wp-content/plugins/bca-media-cleaner/tests/run.php
+ *   wp eval-file wp-content/plugins/zelvo-cleaner/tests/run.php
  *
  * Le script crée ses propres contenus, médias et fichiers, lance le scan,
  * vérifie chaque résultat, puis contrôle que le scan n'a rien modifié.
  *
- * @package BCA_Media_Cleaner
+ * @package Zelvo_Cleaner
  */
 
 defined( 'ABSPATH' ) || exit;

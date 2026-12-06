@@ -4,9 +4,9 @@
  * 4 000 contenus et 1 000 pages Elementor, puis mesure le scan.
  *
  * Site de test uniquement :
- *   BCAMC_TESTS=1 wp eval-file wp-content/plugins/bca-media-cleaner/tests/perf.php
+ *   BCAMC_TESTS=1 wp eval-file wp-content/plugins/zelvo-cleaner/tests/perf.php
  *
- * @package BCA_Media_Cleaner
+ * @package Zelvo_Cleaner
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -12,7 +12,7 @@
  *
  * D'autres sources peuvent être ajoutées avec le filtre « bcamc_reference_sources ».
  *
- * @package BCA_Media_Cleaner
+ * @package Zelvo_Cleaner
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -83,42 +83,42 @@ final class BCAMC_Sources {
 	public static function all(): array {
 		$sources = array(
 			'posts'    => array(
-				'label' => __( 'Content (all post types and statuses)', 'bca-media-cleaner' ),
+				'label' => __( 'Content (all post types and statuses)', 'zelvo-cleaner' ),
 				'count' => array( __CLASS__, 'count_posts' ),
 				'batch' => array( __CLASS__, 'batch_posts' ),
 			),
 			'postmeta' => array(
-				'label' => __( 'Content settings (Elementor, featured images, SEO, galleries)', 'bca-media-cleaner' ),
+				'label' => __( 'Content settings (Elementor, featured images, SEO, galleries)', 'zelvo-cleaner' ),
 				'count' => array( __CLASS__, 'count_postmeta' ),
 				'batch' => array( __CLASS__, 'batch_postmeta' ),
 			),
 			'options'  => array(
-				'label' => __( 'Site settings (logo, icon, theme, widgets)', 'bca-media-cleaner' ),
+				'label' => __( 'Site settings (logo, icon, theme, widgets)', 'zelvo-cleaner' ),
 				'count' => array( __CLASS__, 'count_options' ),
 				'batch' => array( __CLASS__, 'batch_options' ),
 			),
 			'termmeta' => array(
-				'label' => __( 'Categories and tags', 'bca-media-cleaner' ),
+				'label' => __( 'Categories and tags', 'zelvo-cleaner' ),
 				'count' => array( __CLASS__, 'count_termmeta' ),
 				'batch' => array( __CLASS__, 'batch_termmeta' ),
 			),
 			'usermeta' => array(
-				'label' => __( 'User profiles', 'bca-media-cleaner' ),
+				'label' => __( 'User profiles', 'zelvo-cleaner' ),
 				'count' => array( __CLASS__, 'count_usermeta' ),
 				'batch' => array( __CLASS__, 'batch_usermeta' ),
 			),
 			'comments' => array(
-				'label' => __( 'Comments', 'bca-media-cleaner' ),
+				'label' => __( 'Comments', 'zelvo-cleaner' ),
 				'count' => array( __CLASS__, 'count_comments' ),
 				'batch' => array( __CLASS__, 'batch_comments' ),
 			),
 			'tables'   => array(
-				'label' => __( 'Plugin tables (FluentCRM, Fluent Forms, JetEngine...)', 'bca-media-cleaner' ),
+				'label' => __( 'Plugin tables (FluentCRM, Fluent Forms, JetEngine...)', 'zelvo-cleaner' ),
 				'count' => array( __CLASS__, 'count_tables' ),
 				'batch' => array( __CLASS__, 'batch_tables' ),
 			),
 			'files'    => array(
-				'label' => __( 'Style sheets and code snippets', 'bca-media-cleaner' ),
+				'label' => __( 'Style sheets and code snippets', 'zelvo-cleaner' ),
 				'count' => array( __CLASS__, 'count_files' ),
 				'batch' => array( __CLASS__, 'batch_files' ),
 			),

@@ -1,32 +1,32 @@
 <?php
 /**
- * Plugin Name:       BCA Media Cleaner
- * Plugin URI:        https://beclicked.agency
+ * Plugin Name:       Zelvo Cleaner
+ * Plugin URI:        https://getzelvo.com/
  * Description:       Find the media and files your site no longer uses, and see how much disk space you can recover. The analysis is read-only.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Be Clicked Agency
  * Author URI:        https://beclicked.agency
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       bca-media-cleaner
+ * Text Domain:       zelvo-cleaner
  * Domain Path:       /languages
- * Update URI:        https://github.com/beclicked/bca-media-cleaner
+ * Update URI:        https://github.com/beclicked/zelvo-cleaner
  *
- * @package BCA_Media_Cleaner
+ * @package Zelvo_Cleaner
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BCAMC_VERSION', '0.2.0' );
+define( 'BCAMC_VERSION', '0.3.0' );
 define( 'BCAMC_FILE', __FILE__ );
 define( 'BCAMC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BCAMC_URL', plugin_dir_url( __FILE__ ) );
 
 // Dépôt GitHub utilisé pour les mises à jour (propriétaire/dépôt).
 if ( ! defined( 'BCAMC_REPO' ) ) {
-	define( 'BCAMC_REPO', 'beclicked/bca-media-cleaner' );
+	define( 'BCAMC_REPO', 'beclicked/zelvo-cleaner' );
 }
 
 require_once BCAMC_DIR . 'includes/class-db.php';
@@ -38,7 +38,7 @@ register_activation_hook( __FILE__, array( 'BCAMC_DB', 'install' ) );
 add_action(
 	'init',
 	static function () {
-		load_plugin_textdomain( 'bca-media-cleaner', false, dirname( plugin_basename( BCAMC_FILE ) ) . '/languages' );
+		load_plugin_textdomain( 'zelvo-cleaner', false, dirname( plugin_basename( BCAMC_FILE ) ) . '/languages' );
 	}
 );
 
@@ -52,7 +52,7 @@ BCAMC_Updater::init();
 if ( is_multisite() ) {
 	$bcamc_multisite_notice = static function () {
 		if ( current_user_can( 'manage_options' ) ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html__( 'BCA Media Cleaner does not support multisite networks yet. The plugin is inactive on this installation.', 'bca-media-cleaner' ) . '</p></div>';
+			echo '<div class="notice notice-warning"><p>' . esc_html__( 'Zelvo Cleaner does not support multisite networks yet. The plugin is inactive on this installation.', 'zelvo-cleaner' ) . '</p></div>';
 		}
 	};
 	add_action( 'admin_notices', $bcamc_multisite_notice );
@@ -75,5 +75,5 @@ BCAMC_Export::init();
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once BCAMC_DIR . 'includes/class-cli.php';
-	WP_CLI::add_command( 'bca-media-cleaner', 'BCAMC_CLI' );
+	WP_CLI::add_command( 'zelvo-cleaner', 'BCAMC_CLI' );
 }

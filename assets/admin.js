@@ -1,5 +1,5 @@
 /**
- * BCA Media Cleaner : pilotage du scan par lots depuis la page d'administration.
+ * Zelvo Cleaner : pilotage du scan par lots depuis la page d'administration.
  */
 ( function () {
 	'use strict';

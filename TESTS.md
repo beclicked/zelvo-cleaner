@@ -1,12 +1,12 @@
-# Recette BCA Media Cleaner
+# Recette Zelvo Cleaner
 
 ## Tests automatisés
 
 À lancer sur un WordPress de test uniquement (les scripts effacent contenus et fichiers).
 
 ```bash
-BCAMC_TESTS=1 wp eval-file wp-content/plugins/bca-media-cleaner/tests/run.php
-BCAMC_TESTS=1 BCAMC_PERF_MEDIA=20000 wp eval-file wp-content/plugins/bca-media-cleaner/tests/perf.php
+BCAMC_TESTS=1 wp eval-file wp-content/plugins/zelvo-cleaner/tests/run.php
+BCAMC_TESTS=1 BCAMC_PERF_MEDIA=20000 wp eval-file wp-content/plugins/zelvo-cleaner/tests/perf.php
 ```
 
 `run.php` couvre 38 scénarios (79 contrôles) : Elementor (chemin échappé et ID en chaîne), CSS du Customizer, CSS Elementor à chemin relatif, logo, icône du site, Open Graph SEOPress, galerie WooCommerce, contenus programmés, brouillons et en corbeille, tailles non enregistrées (citée ou non), PDF dans une table FluentCRM, variantes WebP, fichiers orphelins, média cité seulement dans une révision, média récent, menu, widget, meta de terme, bloc et shortcode galerie, poster vidéo, doublon `-1`, image éditée `-e`, option non autoloadée, avatar, commentaire, chemin CDN, FluentSnippets, table d'extension inconnue (chemin dans un JSON, colonne `photo_id`, table sans clé numérique), `"id":N` d'un ticket ignoré en mode strict, champs ACF image (simple et répéteur), champ média, galerie, contenu personnalisé et page d'options JetEngine, table de statistiques ignorée, réglages de page Elementor sérialisés, nombre sous une clé `..._files` du cron ignoré. Plus : export CSV, aucun fichier modifié (empreinte avant/après), documents exclus par défaut, reprise par lots, filtre `bcamc_reference_sources`, droits.
