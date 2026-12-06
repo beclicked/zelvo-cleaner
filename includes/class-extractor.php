@@ -7,7 +7,7 @@
  * Une fausse référence garde un fichier inutile ; une référence manquée pourrait
  * faire supprimer un fichier utilisé.
  *
- * @package BCA_Media_Cleaner
+ * @package Zelvo_Cleaner
  */
 
 defined( 'ABSPATH' ) || exit;

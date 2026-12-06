@@ -1,4 +1,6 @@
-# BCA Media Cleaner
+# Zelvo Cleaner
+
+Extension de la gamme Zelvo, éditée par Be Clicked Agency. Anciennement BCA Media Cleaner (renommée en 0.3.0, décembre 2026).
 
 Extension WordPress gratuite de Be Clicked Agency : repérer les médias et fichiers qu'un site n'utilise plus, et mesurer l'espace disque récupérable.
 
@@ -52,11 +54,11 @@ Emails déjà envoyés, publications sur les réseaux sociaux, sites tiers qui p
 **WP-CLI** (recommandé sur les gros sites) :
 
 ```bash
-wp bca-media-cleaner scan                      # analyse complète, puis rapport
-wp bca-media-cleaner report                    # dernier rapport
-wp bca-media-cleaner report --format=json
-wp bca-media-cleaner list --category=B         # 50 premiers médias inutilisés
-wp bca-media-cleaner list --format=csv --limit=0 > inutilises.csv
+wp zelvo-cleaner scan                      # analyse complète, puis rapport
+wp zelvo-cleaner report                    # dernier rapport
+wp zelvo-cleaner report --format=json
+wp zelvo-cleaner list --category=B         # 50 premiers médias inutilisés
+wp zelvo-cleaner list --format=csv --limit=0 > inutilises.csv
 ```
 
 Options de `scan` : `--batch-size=<n>`, `--min-age=<jours>`, `--include-documents`.
@@ -83,19 +85,19 @@ Basées sur GitHub Releases et le mécanisme natif « Update URI » de WordPress
 
 ## Publier une version
 
-1. Passer la version dans `bca-media-cleaner.php` (en-tête `Version:` et constante `BCAMC_VERSION`).
+1. Passer la version dans `zelvo-cleaner.php` (en-tête `Version:` et constante `BCAMC_VERSION`).
 2. Commit et push.
 3. Sur GitHub : **Actions > Release > Run workflow**.
 
-Le workflow vérifie la cohérence des versions, refuse de republier une version existante, construit `bca-media-cleaner.zip`, crée le tag et publie la release.
+Le workflow vérifie la cohérence des versions, refuse de republier une version existante, construit `zelvo-cleaner.zip`, crée le tag et publie la release.
 
 ## Tests
 
 Sur un WordPress de test uniquement (les scripts effacent des contenus) :
 
 ```bash
-BCAMC_TESTS=1 wp eval-file wp-content/plugins/bca-media-cleaner/tests/run.php    # 79 contrôles
-BCAMC_TESTS=1 BCAMC_PERF_MEDIA=20000 wp eval-file wp-content/plugins/bca-media-cleaner/tests/perf.php
+BCAMC_TESTS=1 wp eval-file wp-content/plugins/zelvo-cleaner/tests/run.php    # 79 contrôles
+BCAMC_TESTS=1 BCAMC_PERF_MEDIA=20000 wp eval-file wp-content/plugins/zelvo-cleaner/tests/perf.php
 ```
 
 Scénarios manuels : voir `TESTS.md`.

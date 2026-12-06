@@ -2,7 +2,7 @@
 /**
  * Rapport : totaux par catégorie, éléments les plus lourds, listes paginées.
  *
- * @package BCA_Media_Cleaner
+ * @package Zelvo_Cleaner
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,11 +14,11 @@ final class BCAMC_Report {
 	public static function category_label( string $category ): string {
 		switch ( $category ) {
 			case 'A':
-				return __( 'Unused image sizes', 'bca-media-cleaner' );
+				return __( 'Unused image sizes', 'zelvo-cleaner' );
 			case 'B':
-				return __( 'Unused media', 'bca-media-cleaner' );
+				return __( 'Unused media', 'zelvo-cleaner' );
 			case 'C':
-				return __( 'Orphan files', 'bca-media-cleaner' );
+				return __( 'Orphan files', 'zelvo-cleaner' );
 		}
 		return $category;
 	}
@@ -26,11 +26,11 @@ final class BCAMC_Report {
 	public static function category_help( string $category ): string {
 		switch ( $category ) {
 			case 'A':
-				return __( 'Image sizes your theme and plugins no longer generate, and that no page cites. The original image and the sizes still in use are kept.', 'bca-media-cleaner' );
+				return __( 'Image sizes your theme and plugins no longer generate, and that no page cites. The original image and the sizes still in use are kept.', 'zelvo-cleaner' );
 			case 'B':
-				return __( 'Media found nowhere on the site: no page, setting, style sheet or plugin refers to them.', 'bca-media-cleaner' );
+				return __( 'Media found nowhere on the site: no page, setting, style sheet or plugin refers to them.', 'zelvo-cleaner' );
 			case 'C':
-				return __( 'Files in the dated upload folders that belong to no media and are cited nowhere, often left over from deleted media or migrations.', 'bca-media-cleaner' );
+				return __( 'Files in the dated upload folders that belong to no media and are cited nowhere, often left over from deleted media or migrations.', 'zelvo-cleaner' );
 		}
 		return '';
 	}

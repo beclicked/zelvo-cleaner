@@ -8,7 +8,7 @@
  *
  * Lecture seule : rien n'est déplacé ni supprimé.
  *
- * @package BCA_Media_Cleaner
+ * @package Zelvo_Cleaner
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -2,7 +2,7 @@
 /**
  * Export CSV des résultats, pour passer une liste en revue dans un tableur.
  *
- * @package BCA_Media_Cleaner
+ * @package Zelvo_Cleaner
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -47,7 +47,7 @@ final class BCAMC_Export {
 	public static function download(): void {
 		check_admin_referer( self::ACTION );
 		if ( ! BCAMC_Settings::user_can() ) {
-			wp_die( esc_html__( 'You are not allowed to do this.', 'bca-media-cleaner' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'zelvo-cleaner' ), '', array( 'response' => 403 ) );
 		}
 
 		$category = strtoupper( sanitize_key( wp_unslash( $_GET['category'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -83,17 +83,17 @@ final class BCAMC_Export {
 		self::put(
 			$out,
 			array(
-				__( 'Category', 'bca-media-cleaner' ),
-				__( 'Media ID', 'bca-media-cleaner' ),
-				__( 'Title', 'bca-media-cleaner' ),
-				__( 'Image size', 'bca-media-cleaner' ),
-				__( 'Path', 'bca-media-cleaner' ),
-				__( 'Size on disk (bytes)', 'bca-media-cleaner' ),
-				__( 'Size on disk', 'bca-media-cleaner' ),
-				__( 'Files', 'bca-media-cleaner' ),
-				__( 'Added', 'bca-media-cleaner' ),
-				__( 'File address', 'bca-media-cleaner' ),
-				__( 'Edit link', 'bca-media-cleaner' ),
+				__( 'Category', 'zelvo-cleaner' ),
+				__( 'Media ID', 'zelvo-cleaner' ),
+				__( 'Title', 'zelvo-cleaner' ),
+				__( 'Image size', 'zelvo-cleaner' ),
+				__( 'Path', 'zelvo-cleaner' ),
+				__( 'Size on disk (bytes)', 'zelvo-cleaner' ),
+				__( 'Size on disk', 'zelvo-cleaner' ),
+				__( 'Files', 'zelvo-cleaner' ),
+				__( 'Added', 'zelvo-cleaner' ),
+				__( 'File address', 'zelvo-cleaner' ),
+				__( 'Edit link', 'zelvo-cleaner' ),
 			),
 			$separator
 		);

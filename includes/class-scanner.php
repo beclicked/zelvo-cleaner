@@ -8,7 +8,7 @@
  *
  * Strictement en lecture seule vis-à-vis du site : seules les tables de l'extension sont écrites.
  *
- * @package BCA_Media_Cleaner
+ * @package Zelvo_Cleaner
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -283,18 +283,18 @@ final class BCAMC_Scanner {
 				$key     = $state['sources'][ $state['source_i'] ] ?? '';
 				$label   = sprintf(
 					/* translators: %s: name of the part of the site being read */
-					__( 'Reading: %s', 'bca-media-cleaner' ),
+					__( 'Reading: %s', 'zelvo-cleaner' ),
 					$sources[ $key ]['label'] ?? $key
 				);
 			} elseif ( 'inventory' === $phase ) {
 				$label = sprintf(
 					/* translators: 1: media checked, 2: total media */
-					__( 'Checking media: %1$s of %2$s', 'bca-media-cleaner' ),
+					__( 'Checking media: %1$s of %2$s', 'zelvo-cleaner' ),
 					number_format_i18n( (int) $state['done']['inventory'] ),
 					number_format_i18n( (int) $state['totals']['inventory'] )
 				);
 			} elseif ( 'files' === $phase ) {
-				$label = __( 'Measuring the uploads folder', 'bca-media-cleaner' );
+				$label = __( 'Measuring the uploads folder', 'zelvo-cleaner' );
 			}
 		}
 
